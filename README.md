@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # API Endpoints Summary
 
 ## Authentication
@@ -47,3 +48,7 @@
 |-------------------------------------|--------|---------------------------|-----------------------------------|
 | `/api/user/order`                   | PUT    | Update order status        | `{ "orderId": 35, "orderStatus": "Completed" }` |
 | `/api/admin/orders`                 | GET    | Get all orders             | None                              |
+=======
+# Project_Roitai_ecom-2025-main
+Project_Roitai_ecom-2025-main
+>>>>>>> 3dedfc5ef1934f880a07f81c615ca63c1885c42e
