@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API = "http://localhost:5001/api/category";
+const API = import.meta.env.VITE_API + "/category";
 
 export const createCategory = (token, form) => {
   return axios.post(API, form, {

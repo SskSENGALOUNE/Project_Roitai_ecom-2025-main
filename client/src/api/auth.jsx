@@ -2,7 +2,7 @@ import axios from "axios";
 
 export const cerrentUser = async (token) =>
   await axios.post(
-    "http://localhost:5001/api/cerrent-user",
+    import.meta.env.VITE_API + "/cerrent-user",
     {},
     {
       headers: {
@@ -13,7 +13,7 @@ export const cerrentUser = async (token) =>
 
 export const cerrentAdmin = async (token) => {
   return await axios.post(
-    "http://localhost:5001/api/cerrent-admin",
+    import.meta.env.VITE_API + "/cerrent-admin",
     {},
     {
       headers: {

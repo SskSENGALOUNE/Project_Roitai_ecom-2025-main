@@ -21,7 +21,10 @@ const FormProduct = () => {
   const products = useEcomStore((state) => state.products);
   const [form, setForm] = useState(initialState);
   const [loading, setLoading] = useState(false);
+  const [editId, setEditId] = useState(null);
 
+  const deleteProductStore = useEcomStore((state) => state.deleteProduct);
+  const updateProductStore = useEcomStore((state) => state.updateProduct);
   useEffect(() => {
     if (token) {
       getCategories(token);
@@ -35,6 +38,45 @@ const FormProduct = () => {
       ...form,
       [e.target.name]: e.target.value,
     });
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await deleteProductStore(token, id);
+      toast.success("Product deleted successfully");
+      getProduct(token, 20);
+    } catch (err) {
+      console.log(err);
+      toast.error("Delete product failed");
+    }
+  };
+  const handleEdit = (item) => {
+    setEditId(item.id);
+    setForm({
+      title: item.title,
+      description: item.description,
+      price: item.price,
+      quantity: item.quantity,
+      categoryId: item.categoryId,
+      images: item.images,
+    });
+  };
+
+  const handleUpdate = async (e) => {
+    e.preventDefault();
+    try {
+      setLoading(true);
+      await updateProductStore(token, editId, form);
+      toast.success("Product updated successfully");
+      getProduct(token, 20);
+      setEditId(null);
+      setForm(initialState);
+    } catch (err) {
+      console.log(err);
+      toast.error("Update product failed");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -111,9 +153,14 @@ const FormProduct = () => {
             ))}
           </select>
         </div>
-        <button disabled={loading}>
-          {loading ? "Saving..." : "Add Product"}
+        <button
+          disabled={loading}
+          onClick={editId ? handleUpdate : handleSubmit}
+          className="bg-blue-500 text-white px-4 mt-2 py-2 rounded disabled:bg-gray-400"
+        >
+          {loading ? "Saving..." : editId ? "Update Product" : "Add Product"}
         </button>
+
         <UploadFile form={form} setForm={setForm} />
       </form>
 
@@ -153,10 +200,18 @@ const FormProduct = () => {
 
                   <td className="p-3 border">
                     <div className="flex gap-2">
-                      <button className="bg-yellow-400 text-white px-2 py-1 rounded text-sm hover:bg-yellow-500">
+                      <button
+                        type="button"
+                        onClick={() => handleEdit(item)}
+                        className="bg-yellow-400 text-white px-2 py-1 rounded text-sm hover:bg-yellow-500"
+                      >
                         แก้ไข
                       </button>
-                      <button className="bg-red-500 text-white px-2 py-1 rounded text-sm hover:bg-red-600">
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(item.id)}
+                        className="bg-red-500 text-white px-2 py-1 rounded text-sm hover:bg-red-600"
+                      >
                         ลบ
                       </button>
                     </div>
